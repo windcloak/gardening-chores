@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'dart:convert';
 import 'dart:io';
+import 'package:intl/intl.dart';
 
 void main() { runApp(const MyApp()); }
 
@@ -211,7 +212,9 @@ class _GardenTabsScreenState extends State<GardenTabsScreen> {
                                   color: chore['task'].toString().contains('Water') ? Colors.blue : Colors.orange,
                                 ),
                                 title: Text(chore['task']),
-                                subtitle: Text("Plant ID: ${chore['plant_id'] ?? 'N/A'} - Every ${chore['frequency_days']} days"),
+                                subtitle: Text("Plant ID: ${chore['plant_id'] ?? 'N/A'} - Every ${chore['frequency_days']} days\nNext watering: ${chore['next_watering'] ?? 'N/A'}") ,
+                                
+                                
                                 trailing: IconButton(
                                   icon: const Icon(Icons.circle_outlined),
                                   onPressed: () => _completeChore(chore['id']),

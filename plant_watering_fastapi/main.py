@@ -6,6 +6,8 @@ from sqlalchemy import create_engine, Column, Integer, String, Boolean, ForeignK
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, Session, relationship
 import os
+from datetime import date
+from pydantic import BaseModel
 
 DATABASE_URL = "sqlite:///./garden.db"
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
@@ -121,3 +123,11 @@ def delete_plant(plant_id: int, db: Session = Depends(get_db)):
     db.commit()
     
     return {"message": "Plant and associated chores deleted successfully"}
+
+class ChoreResponse(BaseModel):
+    id: int
+    title: str
+    next_watering: date # This will automatically output as "2026-07-16" in the JSON
+
+    class Config:
+        from_attributes = True
